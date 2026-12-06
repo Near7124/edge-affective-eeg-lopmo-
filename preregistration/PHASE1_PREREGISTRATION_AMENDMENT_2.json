@@ -1,0 +1,132 @@
+{
+  "amendment_1_sha256": "45e10e69161ced6ee167d7a8b53399a62b0a24d77f8c01014c6e3cf9b823691d",
+  "amendment_items": {
+    "1_honest_root_cause_of_amendment_1_guard_result": "Two separate issues affected Amendment 1's causal-guard verification on faced_sub-030 (lag-aligned waveform median |r|=0.4855, 0/28 >= 0.85, 81.4% repaired samples): (a) Invalid time-domain criterion for a causal IIR filter: a causal 4th-order Butterworth 1-45 Hz bandpass introduces frequency-dependent nonlinear group delay, capping lag-aligned time-domain |r| against zero-phase EEG even on clean control subject faced_sub-061 (measured control median |r| = 0.4363 on 30ch, 0.4510 on 12ch). (b) Real order-of-operations flaw: applying the spatial-median reference BEFORE high-pass filtering on raw DC-coupled .bdf recordings allowed millivolt DC offsets to govern electrode selection and switch mid-session, driving spurious bad-channel triggers (81.4% repaired samples on sub-030).",
+    "2_corrected_filter_first_causal_guard": "Corrected live edge preprocessing order (0.0 future-sample leakage verified on real sub-030 EEG): (1) causal 50 Hz notch + causal 1-45 Hz 4th-order Butterworth bandpass FIRST (removes DC offsets), (2) instantaneous spatial-median reference (0-latency, immune to railed electrodes), (3) strictly causal Kaiser FIR polyphase resampling to 128 Hz, (4) sample-wise strictly causal 2-second EMA-RMS geodesic bad-channel guard (1<=n_bad<=max_interp, with over-limit unrepaired fraction explicitly logged) + tanh + CAR.",
+    "3_revised_post_amendment1_verification_criteria_and_results": {
+      "criteria_provenance": "Revised after Amendment 1's result and committed to git in notebook 08c_v2 BEFORE execution.",
+      "criterion_A_definition": "Scale-invariant per-feature across-trial Pearson r (median over all C*18 features across 28 trials) >= 0.80 on sub-030 (30ch & 12ch), reported next to 50-derangement mismatched-trial baseline (~0.0).",
+      "criterion_B_definition": "Zero-phase filter-first + spatial-median + causal 2s EMA-RMS guard waveform |r| >= 0.85 on >= 24/28 trials on sub-030 (30ch & 12ch).",
+      "criterion_C_definition": "0.0 future-sample leakage on real sub-030 EEG.",
+      "results": {
+        "clean_control_sub061": {
+          "12ch": {
+            "frac_over_limit_unrepaired_pct": 0.2,
+            "frac_repaired_pct": 4.17,
+            "measured_causal_iir_lag_wav_med_r": 0.451,
+            "med_rms_uv": 5.99,
+            "pass_criterion_A_ge_0.80": true,
+            "pass_criterion_B_ge_24of28": true,
+            "per_feature_across_trial": {
+              "med_r": 0.9983,
+              "mismatch_baseline_r": -0.0453,
+              "mismatch_baseline_sd": 0.0856,
+              "p25_r": 0.9963,
+              "p75_r": 0.9993
+            },
+            "zp_guard_wav_med_r": 0.9999,
+            "zp_guard_wav_trials_ge_0.85": "28/28"
+          },
+          "30ch": {
+            "frac_over_limit_unrepaired_pct": 0.0,
+            "frac_repaired_pct": 0.29,
+            "measured_causal_iir_lag_wav_med_r": 0.4363,
+            "med_rms_uv": 6.72,
+            "pass_criterion_A_ge_0.80": true,
+            "pass_criterion_B_ge_24of28": true,
+            "per_feature_across_trial": {
+              "med_r": 0.9988,
+              "mismatch_baseline_r": -0.0489,
+              "mismatch_baseline_sd": 0.0824,
+              "p25_r": 0.9969,
+              "p75_r": 0.9994
+            },
+            "zp_guard_wav_med_r": 0.9819,
+            "zp_guard_wav_trials_ge_0.85": "28/28"
+          },
+          "fs": 1000.0,
+          "subject_id": "faced_sub-061"
+        },
+        "target_sub030": {
+          "12ch": {
+            "frac_over_limit_unrepaired_pct": 0.26,
+            "frac_repaired_pct": 17.09,
+            "measured_causal_iir_lag_wav_med_r": 0.453,
+            "med_rms_uv": 7.66,
+            "pass_criterion_A_ge_0.80": true,
+            "pass_criterion_B_ge_24of28": true,
+            "per_feature_across_trial": {
+              "med_r": 0.9838,
+              "mismatch_baseline_r": -0.0065,
+              "mismatch_baseline_sd": 0.0849,
+              "p25_r": 0.9551,
+              "p75_r": 0.9928
+            },
+            "zp_guard_wav_med_r": 0.9984,
+            "zp_guard_wav_trials_ge_0.85": "28/28"
+          },
+          "30ch": {
+            "frac_over_limit_unrepaired_pct": 0.0,
+            "frac_repaired_pct": 90.69,
+            "measured_causal_iir_lag_wav_med_r": 0.5065,
+            "med_rms_uv": 8.34,
+            "pass_criterion_A_ge_0.80": true,
+            "pass_criterion_B_ge_24of28": true,
+            "per_feature_across_trial": {
+              "med_r": 0.9581,
+              "mismatch_baseline_r": -0.0073,
+              "mismatch_baseline_sd": 0.0783,
+              "p25_r": 0.9125,
+              "p75_r": 0.9806
+            },
+            "zp_guard_wav_med_r": 0.9748,
+            "zp_guard_wav_trials_ge_0.85": "28/28"
+          },
+          "fs": 250.0,
+          "max_future_leak": 0.0,
+          "subject_id": "faced_sub-030"
+        }
+      }
+    },
+    "4_unconditional_12ch_strict_cache_conditioning_change": {
+      "before_vs_after_verification": {
+        "after": {
+          "median_r": 0.9872,
+          "median_rms_128_uv": 6.66,
+          "median_rms_200_uv": 9.78,
+          "min_r": 0.7386,
+          "n_mask_mismatches": 0,
+          "n_trials": 3444,
+          "n_trials_below_0.90": 100,
+          "p99_rms_128_uv": 12.0,
+          "p99_rms_200_uv": 22.81
+        },
+        "before": {
+          "median_r": 0.9865,
+          "min_r": 0.7425,
+          "n_mask_mismatches": 358,
+          "n_subs_below_0.90": 46,
+          "n_subs_mask_mismatches": 105,
+          "n_trials": 3444,
+          "n_trials_below_0.90": 105
+        }
+      },
+      "conditioning_change": "Both secondary 12-channel caches (unified_cache_v1/faced_12ch_strict_128hz.h5 and unified_cache_200hz/faced_12ch_strict_200hz.h5) were unconditionally rebuilt with the corrected conditioning pipeline: (1) per-channel median DC removal + 50 Hz notch + bandpass (1-45 Hz or 0.3-75 Hz) FIRST, (2) 12-channel spatial-median reference AFTER DC/drift removal, (3) polyphase resampling (128 Hz or 200 Hz), (4) a SINGLE shared bad-channel mask per trial decided strictly on the 1-45 Hz 128 Hz signal (1<=n_bad<=2 using 12-ch geometry only) and applied identically to both 128 Hz and 200 Hz, (5) 250 uV tanh clip + 12-ch CAR. Primary 30-channel caches are unchanged."
+    },
+    "5_full_16test_guarded_causal_vs_zerophase_result": {
+      "max_abs_auc_diff": 0.0154077531767567,
+      "max_bacc_diff_pp": 0.1328013701564709,
+      "median_mismatch_baseline_r": -0.0317,
+      "median_per_feature_r_across_suites": 0.99315,
+      "min_bacc_diff_pp": -1.7243345509205366,
+      "n_holm_significant_of_16": 0,
+      "note": "This corrected guarded causal check (including sub-030) is the live-deployment verification cited in Methods.",
+      "sub030_included_in_faced_hw": true
+    },
+    "6_primary_endpoint_unchanged": "The primary Phase-1 endpoint (FACED 30-ch Complete-Crossed 4x4 LOPMO COMPOSITE_SR, n=94, -2.5 pp shifted Wilcoxon NI test vs CBraMod FT Calibrated + component guard) remains 100% UNCHANGED."
+  },
+  "created_local": "2026-12-05 01:27:39",
+  "parent_preregistration_sha256": "4dd8f4094bf9dbfae704b8f2b7d5bd83236562dbac8c6bd090abab208788b987",
+  "schema_version": "phase1_prereg_amendment_2.0",
+  "timing_attestation": "Created and hashed BEFORE any Phase-1 training or contender evaluation began."
+}

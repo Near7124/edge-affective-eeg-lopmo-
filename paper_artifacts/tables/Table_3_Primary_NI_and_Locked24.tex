@@ -1,0 +1,24 @@
+% Table 3: Primary Non-Inferiority Verdict & Locked-24 Confirmation (BJML booktabs)
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered primary non-inferiority hypothesis test on unlocked FACED $4 \times 4$ LOPMO ($n=94$) and single-shot estimation confirmation on the sealed Locked-24 holdout ($n=24$). All 8 paired composite comparisons on Locked-24 agreed in direction with unlocked Phase 1.}
+\label{tab:primary_ni_locked24}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Evaluation Set \& Target} & \textbf{$n$} & \textbf{FrozenEdge} & \textbf{Comparator (BAcc)} & \textbf{Diff (pp)} & \textbf{90\% / 95\% Bootstrap CI} & \textbf{Decision / Status} \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A: Pre-Registered Confirmatory Non-Inferiority Test (Unlocked FACED $4 \times 4$ LOPMO, $\Delta_{\text{NI}} = -2.5\text{ pp}$)}} \\
+Primary \texttt{COMPOSITE\_SR} & 94 & 53.98\% & \texttt{CBraMod\_FT} (Cal, 52.50\%) & \textbf{+1.48} & [-0.07, +2.97] / [-0.41, +3.29] & \textbf{NI PASS ($p = 3.70 \times 10^{-6}$)} \\
+Component: \texttt{valence\_self} & 95 & 54.54\% & \texttt{CBraMod\_FT} (Cal, 53.11\%) & +1.42 & [-0.53, +3.49] / [-0.94, +3.84] & Guard PASS ($\ge -2.5\text{ pp}$) \\
+Component: \texttt{arousal} & 95 & 53.33\% & \texttt{CBraMod\_FT} (Cal, 51.96\%) & +1.37 & [-0.49, +3.31] / [-0.79, +3.66] & Guard PASS ($\ge -2.5\text{ pp}$) \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: Single-Shot Locked-24 Holdout Confirmation (Estimation Only --- No Secondary $p$-Values)}} \\
+Locked-24 Composite & 24 & 54.14\% & \texttt{CBraMod\_FT} (MeanPool, Cal) (51.37\%) & +2.78 & [-0.25, +5.83] / [-0.84, +6.42] & Sign agrees (+1.48 unl.) \\
+Locked-24 Composite & 24 & 54.14\% & \texttt{CBraMod\_FT} (MeanPool, AsPub) (51.42\%) & +2.73 & [-0.33, +5.74] / [-0.83, +6.24] & Sign agrees (+2.15 unl.) \\
+Locked-24 Composite & 24 & 54.14\% & \texttt{CBraMod\_Probe} (Cal) (52.36\%) & +1.79 & [-1.25, +4.95] / [-1.86, +5.70] & Sign agrees (+1.00 unl.) \\
+Locked-24 Composite & 24 & 54.14\% & \texttt{EEG-Conformer} (Cal) (54.98\%) & -0.84 & [-2.86, +1.27] / [-3.17, +1.70] & Sign agrees (-1.23 unl.) \\
+Locked-24 Composite & 24 & 54.14\% & \texttt{EEGNet-8,2} (Cal) (51.48\%) & +2.66 & [+0.13, +5.20] / [-0.34, +5.68] & Sign agrees (+1.58 unl.) \\
+\bottomrule
+\end{tabular}
+\end{table}

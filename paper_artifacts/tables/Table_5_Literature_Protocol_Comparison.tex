@@ -1,0 +1,22 @@
+% Table 5: Literature Protocol Comparison (BJML booktabs)
+\begin{table}[htbp]
+\centering
+\caption{Comparison of evaluation protocols and reported accuracies across representative FACED and DEAP affective EEG studies. High accuracies ($>80\%$) typically arise under segment-level, subject-dependent, or leave-one-subject-out (LOSO) splits where identical stimulus clips appear in both training and test sets, enabling stimulus-specific spatial memorization that complete-crossed LOPMO eliminates.}
+\label{tab:literature_protocols}
+\small
+\begin{tabular}{p{3.4cm}p{1.6cm}p{2.9cm}ccc}
+\toprule
+\textbf{Study / Architecture} & \textbf{Dataset} & \textbf{Split Protocol} & \textbf{Unseen Subjects?} & \textbf{Unseen Stimuli?} & \textbf{Reported Acc. / BAcc} \\
+\midrule
+Song et al. (2023), EEG-Conformer \textit{[Verify ref.]} & DEAP (binary) & Subject-dependent / within-subject & No & No & $\sim 90\text{--}95\%$ \\
+Lawhern et al. (2018), EEGNet-8,2 \textit{[Verify ref.]} & Cross-paradigm & Within-subject / LOSO (shared stimuli) & Mixed & No & $\sim 60\text{--}80\%$ \\
+Chen et al. (2023), FACED Benchmark \textit{[Verify ref.]} & FACED (9-class / binary) & Cross-subject (80/20/23, seen clips) & Yes & No & $55.1\%$ (9-cl BAcc) \\
+Wang et al. (ICLR 2025), CBraMod & FACED (9-class) & Cross-subject (80/20/23, seen clips) & Yes & No & $55.09\%$ ($\kappa=0.504$) \\
+\textit{[Add 1--2 recent DEAP LOSO refs]} & DEAP (Val/Aro) & LOSO (all 40 music videos shared) & Yes & No & $\sim 62\text{--}72\%$ \\
+\midrule
+\textbf{This Study (\texttt{FrozenEdge}, 541p)} & \textbf{FACED / DEAP} & \textbf{Complete-Crossed $4 \times 4$ LOPMO} & \textbf{Yes} & \textbf{Yes} & \textbf{53.98\% (FACED) / 55.36\% (DEAP)} \\
+\textbf{This Study (\texttt{EEG-Conformer}, Cal)} & \textbf{FACED / DEAP} & \textbf{Complete-Crossed $4 \times 4$ LOPMO} & \textbf{Yes} & \textbf{Yes} & \textbf{55.21\% (FACED) / 56.42\% (DEAP)} \\
+\textbf{This Study (\texttt{CBraMod-AllPatch}, Cal)} & \textbf{FACED} & \textbf{Complete-Crossed $4 \times 4$ LOPMO} & \textbf{Yes} & \textbf{Yes} & \textbf{51.38\% (vs. 61.09\% seen-clip val)} \\
+\bottomrule
+\end{tabular}
+\end{table}

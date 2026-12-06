@@ -1,0 +1,27 @@
+{
+  "amendment_1_sha256": "45e10e69161ced6ee167d7a8b53399a62b0a24d77f8c01014c6e3cf9b823691d",
+  "amendment_2_disk_sha256": "1715f5bfb77dd0da3d2cc149ca5c66ce7de01ce5ae700162f0f1f5b8adb90081",
+  "amendment_2_lf_sha256": "a03e16393ecc585b19a76c38c06d83ef6832df9084f2032eae3abe6736d292ab",
+  "created_local": "2026-12-05 21:41:18",
+  "exact_protocol": {
+    "composite_endpoint": "COMPOSITE_SR = 0.5 * (BAcc_valence_self + BAcc_arousal), n=94 common subjects (asserted exact).",
+    "dataset_and_subjects": "Unlocked 99 verified FACED subjects ONLY (exact phase1_exact_splits.json; 24 locked subjects strictly excluded).",
+    "head_isolation_control": "All training hyperparameters (bs=32, lr=1e-4, wd=5e-2, 1-epoch linear warmup + cosine, max_epochs=30, patience=6, FP32 checkpointing, splits, seeds, EB-CSN) are 100% IDENTICAL to Phase-1 CBraMod_FT; ONLY the classification head changes (mean-pool -> official flattened all_patch_reps).",
+    "model_architecture": "Pinned CBraMod backbone (strict=True, proj_out=Identity, 4.88M params) + official wjq-learning/CBraMod all_patch_reps flattened head: Flatten(30*10*200=60,000) -> Linear(60000, 2000) -> ELU -> Dropout(0.1) -> Linear(2000, 200) -> ELU -> Dropout(0.1) [200-d penultimate segment token] -> Linear(200, 2). Total parameters = 125,282,602 (~501 MB FP32).",
+    "seeds_and_calibration": "3 fixed primary seeds [42, 1024, 2026], max 1 spare rerun from [3141, 2718, 1618]. Evaluates BOTH AsPublished AND Stage-2 Calibrated (exact full_session_causal EB-CSN trial_ms_n4 on [n_seg, 1, 200] penultimate segment tokens across identical FACED permutations [701/907, 738/960, 775/1013]). Averaged over orders first, then seeds (zero seed ensembling).",
+    "targets": [
+      "valence_self",
+      "arousal"
+    ],
+    "training_hyperparameters": "bs=32, AdamW(lr=1e-4, weight_decay=5e-2), uniform LR, 1-epoch per-step linear warmup + cosine annealing, grad_clip=1.0, bf16 AMP, class-weighted CE, max_epochs=30, early_stopping patience=6 on inner-val per-subject BAcc (AUC tie-breaker) using identical 15% subject-disjoint inner-val splits."
+  },
+  "motivation_from_sanity_check_6C": "In post-hoc native FACED 9-class subject-only sanity check 6C (chance 11.11%, published Wang et al. 55.09% BAcc / 0.504 kappa on 32-ch official processed release), our pre-registered Mean-Pool head (Arm 1) scored 19.93% BAcc (kappa 0.099), whereas the official flattened all_patch_reps head (Arm 2, 60,000->2,000->200->9, 30-ch 200 Hz cache, bs=64, max_ep=50, pat=10, kappa monitor) scored 46.13% BAcc (kappa 0.389). This sensitivity analysis tests whether the official 125.3M-parameter flattened head improves unseen-clip self-report decoding under strict Complete-Crossed 4x4 LOPMO, or whether its native-task advantage depends on seen-clip spatial-temporal memorization.",
+  "parent_preregistration_sha256": "4dd8f4094bf9dbfae704b8f2b7d5bd83236562dbac8c6bd090abab208788b987",
+  "precommitted_interpretation_thresholds": {
+    "Branch_1_StillNearChance_le_53.5pct": "If CBraMod_AllPatch (Calibrated) COMPOSITE_SR <= 53.5%: the flattened 125M-parameter head does NOT rescue unseen-clip self-report decoding under strict LOPMO; the pre-registered NI finding holds robustly and the 6C gap supports the stimulus-memorization hypothesis.",
+    "Branch_2_Moderate_53.5_to_55.0pct": "If 53.5% < CBraMod_AllPatch (Calibrated) COMPOSITE_SR < 55.0%: the flattened head recovers ~1-2 pp over mean-pooling to match FrozenEdge (~54.0%) at ~231,000x parameter cost, while remaining near the ~55% LOPMO ceiling.",
+    "Branch_3_ClearlyHigher_ge_55.0pct": "If CBraMod_AllPatch (Calibrated) COMPOSITE_SR >= 55.0%: explicitly report that the pre-registered mean-pool configuration underestimated CBraMod, narrow the primary NI claim to 'non-inferior to CBraMod as pre-specified', and center the efficiency story on FrozenEdge vs. EEG-Conformer & CBraMod_AllPatch."
+  },
+  "schema_version": "phase1_posthoc_sensitivity_note_1.0",
+  "status_and_scope": "DATED POST-HOC SENSITIVITY ANALYSIS ONLY. The pre-registered primary non-inferiority verdict (FrozenEdge 53.98% vs pre-registered CBraMod_FT Mean-Pool Calibrated 52.50%, d=+1.48 pp, one-sided Wilcoxon p=3.70e-6, component guard passed; confirmed on Locked-24 at d=+2.78 pp) is FINAL and UNCHANGED by this sensitivity analysis."
+}

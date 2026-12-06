@@ -1,0 +1,21 @@
+{
+  "captured_local": "2026-12-06 20:06:48",
+  "os": "Windows-10-10.0.22631-SP0",
+  "machine": "AMD64",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900K",
+  "physical_ram_gb": 127.77,
+  "logical_cores": 32,
+  "gpu_model": "NVIDIA GeForce RTX 4080 SUPER",
+  "python": "3.11.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "3.0.3",
+    "sklearn": "1.8.0",
+    "torch": "2.6.0+cu124",
+    "h5py": "3.16.0",
+    "mne": "1.13.2",
+    "onnxruntime": "1.24.2",
+    "psutil": "7.0.0"
+  }
+}

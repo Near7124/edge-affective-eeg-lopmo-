@@ -1,0 +1,44 @@
+======================================================================
+POST-HOC SENSITIVITY REPORT: CBraMod_AllPatch (125.3M, Official Flatten Head)
+FACED 4x4 LOPMO (Unlocked n=94/95/95 ONLY; Locked-24 SEALED; Pre-Reg Verdict Unchanged)
+======================================================================
+
+>>> SENSITIVITY INTERPRETATION: BRANCH 1 (<= 53.5%): Flattened 125M head stays near chance under strict LOPMO; primary NI claim holds robustly & supports seen-clip memorization explanation of 6C! <<<
+  FrozenEdge (541 params) = 53.98% vs CBraMod_AllPatch_Cal (125.3M params) = 51.38%
+  Diff (Edge - AllPatch_Cal) = +2.60 pp | 90% CI [+1.27, +3.93] | 95% CI [+1.00, +4.21]
+  Components: valence_self = +2.91 pp, arousal = +1.96 pp
+  Descriptive Wilcoxon ref (d + 2.5): p = 1.01591e-08 (NOT primary test)
+
+--- 1. CONVERGENCE & FAILURE AUDIT ---
+  arousal     : n=48 | med_ep=6.0 (IQR 3.8-9.0) | >=28 cap=0.0% | <=2 stall=16.7% | val_BAcc=56.23% | sub=0, fail=0
+  valence_self: n=48 | med_ep=6.5 (IQR 4.0-9.0) | >=28 cap=0.0% | <=2 stall=4.2% | val_BAcc=61.09% | sub=0, fail=0
+
+--- 2. CBraMod_AllPatch SUMMARY ---
+      Target            Model     Variant  n_sub   BAcc  BAcc_95lo  BAcc_95hi   AUC  AUC_95lo  AUC_95hi
+COMPOSITE_SR CBraMod_AllPatch AsPublished     94 50.658     49.844     51.435 0.513     0.498     0.526
+COMPOSITE_SR CBraMod_AllPatch  Calibrated     94 51.379     50.318     52.402 0.515     0.500     0.529
+     arousal CBraMod_AllPatch AsPublished     95 50.237     48.822     51.585 0.513     0.490     0.535
+     arousal CBraMod_AllPatch  Calibrated     95 51.371     49.664     53.027 0.512     0.489     0.534
+valence_self CBraMod_AllPatch AsPublished     95 51.147     49.913     52.287 0.514     0.494     0.532
+valence_self CBraMod_AllPatch  Calibrated     95 51.628     50.223     52.982 0.520     0.501     0.538
+
+--- 3. PAIRED COMPARISONS (Ref - CBraMod_AllPatch) ---
+      Target                     Ref AllPatch_Var  n_sub  Ref_BAcc  AllPatch_BAcc  Diff_RefMinusAP      SD  CI90_lo  CI90_hi  CI95_lo  CI95_hi  p_NI_m2.5_ref  p_2sided_ref  Diff_AUC
+COMPOSITE_SR   FrozenEdge_Calibrated   Calibrated     94   53.9825        51.3794           2.6031  7.9802   1.2727   3.9268   0.9970   4.2113         0.0000        0.0008    0.0426
+COMPOSITE_SR   FrozenEdge_Calibrated  AsPublished     94   53.9825        50.6580           3.3245  7.4638   2.0542   4.5828   1.8429   4.8476         0.0000        0.0000    0.0449
+COMPOSITE_SR   CBraMod_FT_Calibrated   Calibrated     94   52.5009        51.3794           1.1216  6.4263   0.0062   2.2216  -0.2079   2.4812         0.0000        0.0805    0.0270
+COMPOSITE_SR   CBraMod_FT_Calibrated  AsPublished     94   52.5009        50.6580           1.8430  6.7005   0.6922   3.0387   0.4652   3.2006         0.0000        0.0213    0.0293
+COMPOSITE_SR EEGConformer_Calibrated   Calibrated     94   55.2110        51.3794           3.8316  6.8766   2.6796   4.9463   2.4424   5.1629         0.0000        0.0000    0.0641
+COMPOSITE_SR EEGConformer_Calibrated  AsPublished     94   55.2110        50.6580           4.5530  6.3492   3.5094   5.6481   3.2795   5.7806         0.0000        0.0000    0.0664
+valence_self   FrozenEdge_Calibrated   Calibrated     95   54.5369        51.6284           2.9085 10.5237   1.1875   4.6195   0.9005   5.0277         0.0000        0.0087    0.0497
+valence_self   FrozenEdge_Calibrated  AsPublished     95   54.5369        51.1470           3.3899 10.0534   1.7637   5.0857   1.4907   5.3505         0.0000        0.0010    0.0559
+valence_self   CBraMod_FT_Calibrated   Calibrated     95   53.1135        51.6284           1.4851  9.3559  -0.0391   3.0690  -0.3295   3.3416         0.0001        0.1315    0.0325
+valence_self   CBraMod_FT_Calibrated  AsPublished     95   53.1135        51.1470           1.9665  9.7772   0.3962   3.6767   0.0087   3.9497         0.0000        0.0817    0.0387
+valence_self EEGConformer_Calibrated   Calibrated     95   56.9491        51.6284           5.3207  8.9389   3.7585   6.8748   3.4921   7.1104         0.0000        0.0000    0.0786
+valence_self EEGConformer_Calibrated  AsPublished     95   56.9491        51.1470           5.8021  8.4338   4.3682   7.2483   3.9895   7.4614         0.0000        0.0000    0.0848
+     arousal   FrozenEdge_Calibrated   Calibrated     95   53.3348        51.3714           1.9635 11.6770  -0.0510   3.8274  -0.4321   4.1799         0.0000        0.0444    0.0329
+     arousal   FrozenEdge_Calibrated  AsPublished     95   53.3348        50.2374           3.0974 11.1253   1.2418   4.9506   0.9814   5.2869         0.0000        0.0041    0.0319
+     arousal   CBraMod_FT_Calibrated   Calibrated     95   51.9606        51.3714           0.5892  8.5192  -0.8105   2.1061  -1.1142   2.3503         0.0004        0.6137    0.0205
+     arousal   CBraMod_FT_Calibrated  AsPublished     95   51.9606        50.2374           1.7231  8.3621   0.3923   3.1342   0.1489   3.4324         0.0000        0.0389    0.0195
+     arousal EEGConformer_Calibrated   Calibrated     95   53.5456        51.3714           2.1742 10.3660   0.5055   3.8588   0.1348   4.1589         0.0000        0.0504    0.0482
+     arousal EEGConformer_Calibrated  AsPublished     95   53.5456        50.2374           3.3081 10.1817   1.6181   5.0662   1.3150   5.3413         0.0000        0.0021    0.0473

@@ -1,0 +1,141 @@
+{
+  "cache_and_causal_consistency_statement": "All Phase-1 accuracies use the offline zero-phase caches: unified_cache_v1 (128 Hz, 1-45 Hz) for Frozen Edge, EEGNet-8,2, and EEG-Conformer; unified_cache_200hz (200 Hz, 0.3-75 Hz, filtered continuously per subject before trial slicing to eliminate 0.3 Hz edge ringing) for CBraMod Probe and CBraMod FT. Live causal equivalence for the edge pipeline was verified separately on raw DEAP (n=32) and raw FACED HW 30ch/12ch (n=42-43, 93/94 subjects aligned at median |r|=0.9885): 0/16 Holm-significant differences; AUC change <= 0.007; BAcc changes between -1.5 and +1.6 pp, with signs that differ across montages.",
+  "contender_hyperparameters": {
+    "cbramod_finetuned_primary": {
+      "compute_budget_estimate": "~12-18 GPU-hours sequential-equivalent for FACED 16-fold x 2 targets x 3 seeds on RTX 4080 SUPER",
+      "epochs_patience": "max_epochs=30, patience=6",
+      "head_arch": "Mean-pool over (channels, 10 patches) -> Dropout(0.1) -> Linear(200, 200) -> ELU -> Dropout(0.1) [200-d penultimate segment token] -> Linear(200, 2)",
+      "input": "Same unified_cache_200hz & 10 s end-aligned segments as CBraMod Probe (250 Hz FACED cohort amplifier bandlimit ~45 Hz documented)",
+      "optimizer": "AdamW(lr=1e-4, weight_decay=5e-2), uniform lr across backbone & head (layer_wise_lr_decay=None), 1-epoch linear warmup + CosineAnnealingLR, grad_clip=1.0, batch_size=32, bf16 AMP, class-weighted CE",
+      "reference": "Wang et al. (ICLR 2025, arXiv:2412.07236)"
+    },
+    "cbramod_probe": {
+      "backbone": "Frozen pinned CBraMod (strict=True, proj_out=nn.Identity(), 4.88M params), channel+patch mean-pooled 200-d segment tokens [n_seg, 1, 200]",
+      "head": "StandardScaler + LogisticRegression(C=0.05, class_weight='balanced', max_iter=2000)",
+      "input": "unified_cache_200hz (200 Hz, continuous 0.3-75 Hz BP, 50 Hz notch [our explicit choice for 50 Hz mains; TUEG pretraining used 60 Hz], spatial-median/bad-ch guard/CAR [our explicit choice; independent 12-ch for wearable], x_uV / 100.0, 10 s end-aligned segments = 10x200 patches)",
+      "reference": "Wang et al. (ICLR 2025, arXiv:2412.07236)"
+    },
+    "eeg_conformer": {
+      "arch": "Conv patch embed d_model=40, 6-layer Transformer encoder (nhead=10, dropout=0.5), mean-pooled 40-d penultimate segment token [n_seg, 1, 40]",
+      "epochs_patience": "max_epochs=30, patience=6",
+      "input": "unified_cache_v1 (128 Hz, 1-45 Hz; independent 12-ch CAR for wearable), 10 s end-aligned segments",
+      "optimizer": "AdamW(lr=2e-4, weight_decay=1e-2), CosineAnnealingLR, batch_size=64, class-weighted CE",
+      "reference": "Song et al. (IEEE TNSRE 2023)"
+    },
+    "eegnet_8_2": {
+      "arch": "F1=8, D=2, F2=16, kernel_length=64, dropout=0.25, pooled -> 64-d penultimate segment token [n_seg, 1, 64]",
+      "epochs_patience": "max_epochs=30, patience=6",
+      "input": "unified_cache_v1 (128 Hz, 1-45 Hz; independent 12-ch CAR for wearable), 10 s end-aligned segments",
+      "optimizer": "AdamW(lr=1e-3, weight_decay=1e-2), CosineAnnealingLR, batch_size=64, class-weighted CE",
+      "reference": "Lawhern et al. (JNE 2018)"
+    },
+    "frozen_edge_trial_ms_n4": {
+      "classifier": "StandardScaler + LogisticRegression(C=0.05, class_weight='balanced', max_iter=2000)",
+      "input": "unified_cache_v1 (128 Hz, 1-45 Hz zero-phase; independent 12-ch CAR for wearable; live causal equivalence verified separately)",
+      "windows": "4.0 s window, 2.0 s stride, 18-dim gain-invariant spectral + Hjorth tokens [n_win, C, 18]"
+    }
+  },
+  "created_local": "2026-12-04 23:11:18",
+  "environment_and_hardware": {
+    "cbramod_ckpt_sha256_16": "0792cb808c14e6b7",
+    "cbramod_github_commit_sha": "b9e961003214326972c567eff390e75b0287e32a",
+    "cbramod_github_repo": "https://github.com/wjq-learning/CBraMod",
+    "cbramod_hf_repo": "weighting666/CBraMod",
+    "cbramod_hf_revision_sha": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+    "cbramod_weight_file": "pretrained_weights.pth",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "h5py": "3.16.0",
+    "mne": "1.13.2",
+    "numpy": "2.3.5",
+    "os": "Windows-10-10.0.22631-SP0",
+    "python": "3.11.14",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0",
+    "torch": "2.6.0+cu124"
+  },
+  "exclusions_and_failure_handling": {
+    "alignment_exclusion_rule": "A subject is included ONLY if: (1) zero ERROR rows occurred during 200 Hz extraction, (2) 100% of expected trials exist in the 200 Hz HDF5 file (28/28 FACED, 40/40 DEAP), AND (3) >=20/28 FACED or >=36/40 DEAP trials pass all-channel median |r| >= 0.85 against unified_cache_v1. Any excluded subject is dropped identically from ALL contenders (including Frozen Edge) prior to any Phase-1 training.",
+    "nan_or_divergence_rule": "Primary seeds: [42, 1024, 2026]. If any training run encounters NaN/Inf loss or collapses to constant single-class predictions (inner-val BAcc <= 50.0% with 0% or 100% positive rate), rerun once using the next unused seed from pre-listed spare pool [3141, 2718, 1618, 1414, 1732] and report the substitution explicitly."
+  },
+  "holdout_hygiene": {
+    "locked_test_file": "H:\\#EEG\\LOCKED_TEST_SUBJECTS.json",
+    "locked_test_sha256": "f0a98b3316c8b5072ac5c4dc3e391ba91dd1a9db249ee36b3055b1306c1f5d8a",
+    "n_locked_faced_subjects": 24,
+    "policy": "The 24 cohort-stratified FACED subjects in LOCKED_TEST_SUBJECTS.json are excluded from all development, tuning, and primary Phase-1 testing. They are opened ONCE at the very end for unbiased estimation (point difference + 95% CI + direction-of-effect check), NOT as a powered NI test."
+  },
+  "inner_validation_and_early_stopping": {
+    "early_stopping_patience": 6,
+    "max_epochs": 30,
+    "outer_test_peeking": "Strictly forbidden.",
+    "selection_metric": "Inner-validation per-subject Balanced Accuracy on the target task (tie-breaker: inner-val AUC).",
+    "split": "15% of each fold's training subjects (subject-disjoint, minimum 3 subjects), using all their training-clip trials."
+  },
+  "preregistered_outcome_interpretations": {
+    "Outcome_A_BothNearChance_NI_Passed": "Edge passes -2.5 pp NI test & component guard vs CBraMod FT (Calibrated), while both models have composite 95% CI lower bound <= 52.0% (or sit near chance ~54-56%): strict subject-and-stimulus-disjoint LOPMO removes most reported self-report decodability across model scales, with the edge pipeline non-inferior within -2.5 pp at the measured device efficiency ratio.",
+    "Outcome_B_AboveChance_NI_Passed": "Edge passes -2.5 pp NI test & component guard with both models clearly above chance (composite 95% CI lower bound > 52.0%): direct non-inferiority result on the accuracy-efficiency Pareto frontier (reported with 90%/95% CIs and measured latency/RAM ratios).",
+    "Outcome_C_NI_NotPassed_Or_GuardFailed": "CBraMod FT (Calibrated) exceeds Edge beyond -2.5 pp or Edge fails the one-sided Wilcoxon NI test / component guard: honest accuracy-vs-compute Pareto trade-off quantifying the measured device latency, memory, and energy cost per point of unseen-clip self-report gain.",
+    "descriptive_split_threshold": "The Outcome A vs. Outcome B distinction below is descriptive only, using composite 95% bootstrap CI lower bound > 52.0% as the descriptive 'above-chance' threshold.",
+    "formal_test_binary": "Formal primary result is strictly binary: NI Passed (Wilcoxon p < 0.05 on d_s + 2.5 AND component guard holds) vs. NI Not Passed."
+  },
+  "primary_hypothesis": {
+    "component_guard": "The mean per-subject difference (mean_s[Edge_s - CBraModFT_Cal_s]) must be >= -2.5 pp on BOTH valence_self AND arousal individually; non-inferiority is NOT declared if either component mean falls below -2.5 pp.",
+    "edge_reference": "Frozen Edge LR (trial_ms_n4, sha256=d50713bcfbd3c795)",
+    "endpoint": "FACED Complete-Crossed 4x4 LOPMO COMPOSITE_SR = 0.5 * (BAcc_valence_self + BAcc_arousal)",
+    "expected_power_note": "79.2%-92.3% Wilcoxon-t power at n=94 across observed x1.45-x1.16 cross-family SD ratios; the -2.5 pp margin represents ~60% of the edge model's above-chance signal and is interpreted jointly with the CI of d_s and measured device cost ratios.",
+    "null_and_alternative": "H0: location(d_s) <= -2.5 pp vs. H1: location(d_s) > -2.5 pp, tested via one-sided paired Wilcoxon signed-rank test on the shifted differences (d_s + 2.5) with alternative='greater'",
+    "paired_difference_definition": "d_s = Edge_s - CBraModFT_Cal_s (in percentage points of subject-level COMPOSITE_SR BAcc)",
+    "primary_comparator": "CBraMod Fine-Tuned (Calibrated variant)",
+    "primary_n_rule": "Final primary n is locked in phase1_verified_subjects.json after 200 Hz cache verification (requiring zero errors, full trial count in HDF5, and alignment gate pass) and BEFORE any Phase-1 training begins.",
+    "single_decision_rule": "Non-inferiority is declared IFF (1) the one-sided paired Wilcoxon signed-rank test on (d_s + 2.5) yields p < 0.05 (alpha = 0.05) AND (2) the component guard holds. The two-sided 90% subject bootstrap CI (matching one-sided alpha = 0.05) and 95% subject bootstrap CI (2,000 resamples) are reported alongside the test.",
+    "test_subject_normalization_rule": "full_session_causal (zero labels, zero future trials, using fold training prior; identical fixed FACED shuffled trial orders across all contenders)"
+  },
+  "schema_version": "phase1_prereg_v2.0",
+  "secondary_and_estimation_suites": {
+    "contenders": [
+      "CBraMod Probe (Calibrated & As-Published)",
+      "CBraMod FT (As-Published)",
+      "EEGNet-8,2 (Calibrated & As-Published)",
+      "EEG-Conformer (Calibrated & As-Published)"
+    ],
+    "policy": "Estimation only (paired differences + 95% bootstrap CIs; NO formal NI hypothesis tests).",
+    "protocols": [
+      "FACED Complete-Crossed 4x4 LOPMO individual targets: valence_self, arousal, valence (clip diagnostic)",
+      "DEAP Complete-Crossed 4x4 LOPMO: COMPOSITE_SR, valence, arousal (chronological full_session_causal)",
+      "FACED Hardware Shift HW_30ch & HW_12ch_CAR: 1000Hz_HEO_1010 -> 250Hz_A1A2_1020 (3rd cohort 1000Hz_A1A2_1020 excluded; 250 Hz amplifier low-pass >45 Hz documented)",
+      "Per-subject ROC-AUC reported as secondary metric on every suite",
+      "Real-device end-to-end latency, peak RAM, and model footprint profiling (Jetson Orin NX, Raspberry Pi / ARM CPU, ONNX mobile/desktop)",
+      "Final single-shot evaluation on the 24 locked FACED subjects (estimation & sign/size consistency check)"
+    ]
+  },
+  "segmentation_and_aggregation_rules": {
+    "faced_permutation_seeds": {
+      "note": "Exact same 3 FACED shuffled session orders applied identically to Edge LR and every Calibrated deep contender.",
+      "test_perm_seeds": [
+        907,
+        960,
+        1013
+      ],
+      "train_perm_seeds": [
+        701,
+        738,
+        775
+      ]
+    },
+    "order_and_seed_averaging_hierarchy": "Per subject, FIRST average the per-subject metric (BAcc or AUC) over the 3 fixed FACED shuffled session orders (permutations), THEN average over the 3 fixed training seeds [42, 1024, 2026]. The deterministic Frozen Edge LR model averages only over the 3 FACED session orders (1 chronological order on DEAP). Predictions are NEVER ensembled across seeds.",
+    "tail_handling": "End-aligned final 10 s segment (overlaps penultimate segment when clip duration is not a multiple of 10 s) so every raw-waveform contender covers 100% of each clip's exact span (zero dropped tail).",
+    "trial_probability": "Arithmetic mean of segment probabilities within each trial.",
+    "waveform_segment_sec": 10.0
+  },
+  "subject_calibration_protocol": {
+    "as_published_variant_secondary": "Raw neural classifier head probabilities (averaged across segments per trial) without per-subject EB-CSN, reported for every deep contender.",
+    "calibrated_variant_primary": {
+      "deep_embedding_token_definition": "For CBraMod Probe and all fine-tuned deep contenders (CBraMod FT, EEGNet-8,2, EEG-Conformer), each 10 s end-aligned segment's penultimate embedding is a token, giving per-trial token tensor shape [n_seg, 1, D] (D=200 for CBraMod, D=64 for EEGNet, D=40 for EEG-Conformer). Exactly as in trial_ms_n4, each trial's token mean (tr_mean) and token mean-square (tr_sq) are computed over its n_seg segment tokens, causal EB-CSN (n0=4.0, floor=0.05*src_var, clip=[-6,6]) normalizes every segment token using only the subject's running prefix trials (train subjects over training-clip trials; test subjects over full session), and normalized segment tokens are averaged per trial before fitting the identical L2 linear head (StandardScaler + LogisticRegression(C=0.05, class_weight='balanced')).",
+      "fine_tuned_two_stage_procedure": "End-to-end fine-tuning with inner-val early stopping produces the As-Published model; then freeze the selected backbone, extract [n_seg, 1, D] penultimate segment tokens right before the final linear layer, apply the exact full_session_causal EB-CSN procedure above, and fit the identical L2 linear head.",
+      "frozen_edge": "Applied to 4 s / 2 s stride 18-dim gain-invariant spectral/Hjorth tokens shaped [n_win, C, 18], then averaged per trial before L2 LR (C=0.05).",
+      "rule": "Label-free full_session_causal EB-CSN (trial_ms_n4, n0=4.0, variance floor=0.05*src_var, clip=[-6,6]) applied identically across every contender."
+    }
+  },
+  "timestamp_verifiability_note": "A local SHA-256 hash alone does not prove when this file existed. Push PHASE1_PREREGISTRATION.json and PHASE1_PREREGISTRATION.sha256 to a public git commit or an OSF registration on the same day before starting any Phase-1 training."
+}

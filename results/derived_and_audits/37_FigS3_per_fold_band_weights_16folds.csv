@@ -1,0 +1,193 @@
+Target,Cell_ID,Band_Group,Weight_Share_%
+valence_self,s0_c0,Delta (1-4 Hz),15.1867
+valence_self,s0_c0,Theta (4-8 Hz),17.767
+valence_self,s0_c0,Alpha (8-13 Hz),18.0644
+valence_self,s0_c0,Beta (13-30 Hz),17.4061
+valence_self,s0_c0,Gamma EMG (30-45 Hz),12.5461
+valence_self,s0_c0,Hjorth (Time-Domain),19.0297
+valence_self,s0_c1,Delta (1-4 Hz),14.4162
+valence_self,s0_c1,Theta (4-8 Hz),17.7971
+valence_self,s0_c1,Alpha (8-13 Hz),19.3819
+valence_self,s0_c1,Beta (13-30 Hz),15.8151
+valence_self,s0_c1,Gamma EMG (30-45 Hz),13.7961
+valence_self,s0_c1,Hjorth (Time-Domain),18.7936
+valence_self,s0_c2,Delta (1-4 Hz),16.7969
+valence_self,s0_c2,Theta (4-8 Hz),17.3177
+valence_self,s0_c2,Alpha (8-13 Hz),20.0283
+valence_self,s0_c2,Beta (13-30 Hz),16.1788
+valence_self,s0_c2,Gamma EMG (30-45 Hz),13.6687
+valence_self,s0_c2,Hjorth (Time-Domain),16.0096
+valence_self,s0_c3,Delta (1-4 Hz),16.8414
+valence_self,s0_c3,Theta (4-8 Hz),17.736
+valence_self,s0_c3,Alpha (8-13 Hz),17.1187
+valence_self,s0_c3,Beta (13-30 Hz),15.5956
+valence_self,s0_c3,Gamma EMG (30-45 Hz),14.3493
+valence_self,s0_c3,Hjorth (Time-Domain),18.359
+valence_self,s1_c0,Delta (1-4 Hz),14.9234
+valence_self,s1_c0,Theta (4-8 Hz),18.5403
+valence_self,s1_c0,Alpha (8-13 Hz),16.3907
+valence_self,s1_c0,Beta (13-30 Hz),16.047
+valence_self,s1_c0,Gamma EMG (30-45 Hz),16.5545
+valence_self,s1_c0,Hjorth (Time-Domain),17.5441
+valence_self,s1_c1,Delta (1-4 Hz),15.5089
+valence_self,s1_c1,Theta (4-8 Hz),18.8021
+valence_self,s1_c1,Alpha (8-13 Hz),16.3385
+valence_self,s1_c1,Beta (13-30 Hz),13.9804
+valence_self,s1_c1,Gamma EMG (30-45 Hz),15.6171
+valence_self,s1_c1,Hjorth (Time-Domain),19.753
+valence_self,s1_c2,Delta (1-4 Hz),16.8515
+valence_self,s1_c2,Theta (4-8 Hz),19.908
+valence_self,s1_c2,Alpha (8-13 Hz),16.314
+valence_self,s1_c2,Beta (13-30 Hz),13.6521
+valence_self,s1_c2,Gamma EMG (30-45 Hz),16.0211
+valence_self,s1_c2,Hjorth (Time-Domain),17.2533
+valence_self,s1_c3,Delta (1-4 Hz),18.1628
+valence_self,s1_c3,Theta (4-8 Hz),17.1809
+valence_self,s1_c3,Alpha (8-13 Hz),16.5341
+valence_self,s1_c3,Beta (13-30 Hz),14.474
+valence_self,s1_c3,Gamma EMG (30-45 Hz),15.155
+valence_self,s1_c3,Hjorth (Time-Domain),18.4932
+valence_self,s2_c0,Delta (1-4 Hz),15.314
+valence_self,s2_c0,Theta (4-8 Hz),18.8087
+valence_self,s2_c0,Alpha (8-13 Hz),17.7269
+valence_self,s2_c0,Beta (13-30 Hz),17.1424
+valence_self,s2_c0,Gamma EMG (30-45 Hz),13.6012
+valence_self,s2_c0,Hjorth (Time-Domain),17.4068
+valence_self,s2_c1,Delta (1-4 Hz),15.3103
+valence_self,s2_c1,Theta (4-8 Hz),17.6952
+valence_self,s2_c1,Alpha (8-13 Hz),17.036
+valence_self,s2_c1,Beta (13-30 Hz),17.4077
+valence_self,s2_c1,Gamma EMG (30-45 Hz),14.8133
+valence_self,s2_c1,Hjorth (Time-Domain),17.7375
+valence_self,s2_c2,Delta (1-4 Hz),16.6029
+valence_self,s2_c2,Theta (4-8 Hz),19.7648
+valence_self,s2_c2,Alpha (8-13 Hz),16.7162
+valence_self,s2_c2,Beta (13-30 Hz),15.8641
+valence_self,s2_c2,Gamma EMG (30-45 Hz),14.5661
+valence_self,s2_c2,Hjorth (Time-Domain),16.4859
+valence_self,s2_c3,Delta (1-4 Hz),16.362
+valence_self,s2_c3,Theta (4-8 Hz),18.8543
+valence_self,s2_c3,Alpha (8-13 Hz),16.1322
+valence_self,s2_c3,Beta (13-30 Hz),18.2463
+valence_self,s2_c3,Gamma EMG (30-45 Hz),12.8744
+valence_self,s2_c3,Hjorth (Time-Domain),17.5308
+valence_self,s3_c0,Delta (1-4 Hz),12.3172
+valence_self,s3_c0,Theta (4-8 Hz),18.1106
+valence_self,s3_c0,Alpha (8-13 Hz),19.7067
+valence_self,s3_c0,Beta (13-30 Hz),16.6512
+valence_self,s3_c0,Gamma EMG (30-45 Hz),13.5591
+valence_self,s3_c0,Hjorth (Time-Domain),19.6551
+valence_self,s3_c1,Delta (1-4 Hz),14.2503
+valence_self,s3_c1,Theta (4-8 Hz),17.7049
+valence_self,s3_c1,Alpha (8-13 Hz),20.1179
+valence_self,s3_c1,Beta (13-30 Hz),14.5713
+valence_self,s3_c1,Gamma EMG (30-45 Hz),13.4057
+valence_self,s3_c1,Hjorth (Time-Domain),19.9499
+valence_self,s3_c2,Delta (1-4 Hz),14.8539
+valence_self,s3_c2,Theta (4-8 Hz),19.8724
+valence_self,s3_c2,Alpha (8-13 Hz),18.5064
+valence_self,s3_c2,Beta (13-30 Hz),14.1162
+valence_self,s3_c2,Gamma EMG (30-45 Hz),14.0343
+valence_self,s3_c2,Hjorth (Time-Domain),18.6169
+valence_self,s3_c3,Delta (1-4 Hz),14.7785
+valence_self,s3_c3,Theta (4-8 Hz),16.2824
+valence_self,s3_c3,Alpha (8-13 Hz),19.1937
+valence_self,s3_c3,Beta (13-30 Hz),16.2218
+valence_self,s3_c3,Gamma EMG (30-45 Hz),13.1152
+valence_self,s3_c3,Hjorth (Time-Domain),20.4083
+arousal,s0_c0,Delta (1-4 Hz),14.8681
+arousal,s0_c0,Theta (4-8 Hz),18.1926
+arousal,s0_c0,Alpha (8-13 Hz),17.45
+arousal,s0_c0,Beta (13-30 Hz),15.8599
+arousal,s0_c0,Gamma EMG (30-45 Hz),15.6337
+arousal,s0_c0,Hjorth (Time-Domain),17.9956
+arousal,s0_c1,Delta (1-4 Hz),16.5029
+arousal,s0_c1,Theta (4-8 Hz),17.2469
+arousal,s0_c1,Alpha (8-13 Hz),17.149
+arousal,s0_c1,Beta (13-30 Hz),13.5926
+arousal,s0_c1,Gamma EMG (30-45 Hz),16.1535
+arousal,s0_c1,Hjorth (Time-Domain),19.355
+arousal,s0_c2,Delta (1-4 Hz),14.8467
+arousal,s0_c2,Theta (4-8 Hz),16.7042
+arousal,s0_c2,Alpha (8-13 Hz),16.6904
+arousal,s0_c2,Beta (13-30 Hz),17.248
+arousal,s0_c2,Gamma EMG (30-45 Hz),15.5318
+arousal,s0_c2,Hjorth (Time-Domain),18.9788
+arousal,s0_c3,Delta (1-4 Hz),15.1779
+arousal,s0_c3,Theta (4-8 Hz),17.1115
+arousal,s0_c3,Alpha (8-13 Hz),17.3961
+arousal,s0_c3,Beta (13-30 Hz),16.9624
+arousal,s0_c3,Gamma EMG (30-45 Hz),14.4946
+arousal,s0_c3,Hjorth (Time-Domain),18.8575
+arousal,s1_c0,Delta (1-4 Hz),17.0905
+arousal,s1_c0,Theta (4-8 Hz),15.9479
+arousal,s1_c0,Alpha (8-13 Hz),15.2284
+arousal,s1_c0,Beta (13-30 Hz),16.0573
+arousal,s1_c0,Gamma EMG (30-45 Hz),15.5741
+arousal,s1_c0,Hjorth (Time-Domain),20.1018
+arousal,s1_c1,Delta (1-4 Hz),15.7048
+arousal,s1_c1,Theta (4-8 Hz),15.655
+arousal,s1_c1,Alpha (8-13 Hz),15.244
+arousal,s1_c1,Beta (13-30 Hz),16.0674
+arousal,s1_c1,Gamma EMG (30-45 Hz),15.5418
+arousal,s1_c1,Hjorth (Time-Domain),21.787
+arousal,s1_c2,Delta (1-4 Hz),15.1103
+arousal,s1_c2,Theta (4-8 Hz),16.2232
+arousal,s1_c2,Alpha (8-13 Hz),15.8092
+arousal,s1_c2,Beta (13-30 Hz),15.7852
+arousal,s1_c2,Gamma EMG (30-45 Hz),16.9216
+arousal,s1_c2,Hjorth (Time-Domain),20.1505
+arousal,s1_c3,Delta (1-4 Hz),15.6824
+arousal,s1_c3,Theta (4-8 Hz),14.4036
+arousal,s1_c3,Alpha (8-13 Hz),16.7425
+arousal,s1_c3,Beta (13-30 Hz),16.5336
+arousal,s1_c3,Gamma EMG (30-45 Hz),14.9889
+arousal,s1_c3,Hjorth (Time-Domain),21.6489
+arousal,s2_c0,Delta (1-4 Hz),14.5937
+arousal,s2_c0,Theta (4-8 Hz),17.4653
+arousal,s2_c0,Alpha (8-13 Hz),17.5363
+arousal,s2_c0,Beta (13-30 Hz),15.0554
+arousal,s2_c0,Gamma EMG (30-45 Hz),15.8016
+arousal,s2_c0,Hjorth (Time-Domain),19.5478
+arousal,s2_c1,Delta (1-4 Hz),12.2158
+arousal,s2_c1,Theta (4-8 Hz),20.0604
+arousal,s2_c1,Alpha (8-13 Hz),15.905
+arousal,s2_c1,Beta (13-30 Hz),15.0751
+arousal,s2_c1,Gamma EMG (30-45 Hz),15.7896
+arousal,s2_c1,Hjorth (Time-Domain),20.9541
+arousal,s2_c2,Delta (1-4 Hz),12.3649
+arousal,s2_c2,Theta (4-8 Hz),17.1457
+arousal,s2_c2,Alpha (8-13 Hz),18.9305
+arousal,s2_c2,Beta (13-30 Hz),16.2666
+arousal,s2_c2,Gamma EMG (30-45 Hz),15.8817
+arousal,s2_c2,Hjorth (Time-Domain),19.4106
+arousal,s2_c3,Delta (1-4 Hz),13.8284
+arousal,s2_c3,Theta (4-8 Hz),17.1541
+arousal,s2_c3,Alpha (8-13 Hz),18.9298
+arousal,s2_c3,Beta (13-30 Hz),16.5447
+arousal,s2_c3,Gamma EMG (30-45 Hz),14.8123
+arousal,s2_c3,Hjorth (Time-Domain),18.7307
+arousal,s3_c0,Delta (1-4 Hz),15.2877
+arousal,s3_c0,Theta (4-8 Hz),15.5948
+arousal,s3_c0,Alpha (8-13 Hz),15.9831
+arousal,s3_c0,Beta (13-30 Hz),17.1591
+arousal,s3_c0,Gamma EMG (30-45 Hz),14.8758
+arousal,s3_c0,Hjorth (Time-Domain),21.0996
+arousal,s3_c1,Delta (1-4 Hz),14.1204
+arousal,s3_c1,Theta (4-8 Hz),17.882
+arousal,s3_c1,Alpha (8-13 Hz),15.0124
+arousal,s3_c1,Beta (13-30 Hz),16.9818
+arousal,s3_c1,Gamma EMG (30-45 Hz),16.5211
+arousal,s3_c1,Hjorth (Time-Domain),19.4823
+arousal,s3_c2,Delta (1-4 Hz),13.2751
+arousal,s3_c2,Theta (4-8 Hz),16.8221
+arousal,s3_c2,Alpha (8-13 Hz),16.7507
+arousal,s3_c2,Beta (13-30 Hz),16.6381
+arousal,s3_c2,Gamma EMG (30-45 Hz),18.0301
+arousal,s3_c2,Hjorth (Time-Domain),18.4838
+arousal,s3_c3,Delta (1-4 Hz),14.3121
+arousal,s3_c3,Theta (4-8 Hz),17.5778
+arousal,s3_c3,Alpha (8-13 Hz),15.8708
+arousal,s3_c3,Beta (13-30 Hz),15.8223
+arousal,s3_c3,Gamma EMG (30-45 Hz),14.7658
+arousal,s3_c3,Hjorth (Time-Domain),21.6511

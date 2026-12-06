@@ -1,0 +1,23 @@
+% Table S2: Post-Hoc Foundation-Model Diagnostics (BJML booktabs)
+\begin{table}[htbp]
+\centering
+\caption{Post-hoc foundation-model head sensitivity and seen-clip versus unseen-clip generalization diagnostics (exploratory; inner-validation BAcc is optimistically selection-biased because it was used for early stopping).}
+\label{tab:supp_posthoc_cbramod}
+\small
+\begin{tabular}{p{3.5cm}p{2.9cm}cccc}
+\toprule
+\textbf{Protocol \& Target} & \textbf{Model \& Head} & \textbf{Deployed Params} & \textbf{Seen-Clip Val (\%)} & \textbf{Outer Test BAcc (95\% CI)} & \textbf{Edge $-$ Model (95\% CI)} \\
+\midrule
+Native FACED 9-Class (80/20/23, seen clips) & \texttt{CBraMod} Arm 1 (MeanPool) & 4.92M & --- & 19.93\% ($\kappa=0.099$) & --- \\
+Native FACED 9-Class (80/20/23, seen clips) & \texttt{CBraMod} Arm 2 (\texttt{AllPatch}) & 125.29M & --- & 46.13\% ($\kappa=0.389$) & --- \\
+\midrule
+FACED LOPMO \texttt{COMPOSITE\_SR} ($n=94$) & \texttt{CBraMod-AllPatch} (AsPub) & 125.29M & --- & 50.66\% [49.84, 51.44] & +3.32 pp [+1.84, +4.85] \\
+FACED LOPMO \texttt{COMPOSITE\_SR} ($n=94$) & \texttt{CBraMod-AllPatch} (Cal) & 125.29M & --- & 51.38\% [50.32, 52.40] & +2.60 pp [+1.00, +4.21] \\
+\midrule
+FACED LOPMO \texttt{valence\_self} ($n=95$) & \texttt{CBraMod-AllPatch} (Cal) & 125.29M & 61.09\% & 51.63\% [50.22, 52.98] & +2.91 pp [+0.90, +5.03] \\
+FACED LOPMO \texttt{valence\_self} ($n=95$) & \texttt{CBraMod-FT} (MeanPool, Cal) & 4.92M & 56.58\% & 53.11\% [51.51, 54.66] & +1.42 pp [-0.94, +3.84] \\
+FACED LOPMO \texttt{valence\_self} ($n=95$) & \texttt{EEG-Conformer} (Cal) & 169.16K & 58.17\% & 56.95\% [55.41, 58.44] & -2.41 pp [-4.47, -0.33] \\
+FACED LOPMO \texttt{valence\_self} ($n=95$) & \texttt{EEGNet-8,2} (Cal) & 1.65K & 55.54\% & 51.99\% [50.59, 53.40] & +2.54 pp [+0.52, +4.57] \\
+\bottomrule
+\end{tabular}
+\end{table}

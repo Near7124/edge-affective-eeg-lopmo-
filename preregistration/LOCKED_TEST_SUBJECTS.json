@@ -1,0 +1,30 @@
+{
+  "created": "2026-12-04 02:27:02",
+  "rule": "20% of FACED subjects per cohort, numpy seed 20261203",
+  "faced_subjects": [
+    "faced_sub-005",
+    "faced_sub-007",
+    "faced_sub-009",
+    "faced_sub-017",
+    "faced_sub-024",
+    "faced_sub-025",
+    "faced_sub-031",
+    "faced_sub-033",
+    "faced_sub-034",
+    "faced_sub-040",
+    "faced_sub-043",
+    "faced_sub-053",
+    "faced_sub-062",
+    "faced_sub-071",
+    "faced_sub-072",
+    "faced_sub-074",
+    "faced_sub-081",
+    "faced_sub-086",
+    "faced_sub-092",
+    "faced_sub-095",
+    "faced_sub-099",
+    "faced_sub-101",
+    "faced_sub-103",
+    "faced_sub-119"
+  ]
+}

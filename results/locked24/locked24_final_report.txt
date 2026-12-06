@@ -1,0 +1,79 @@
+======================================================================
+LOCKED-24 SINGLE-SHOT CONFIRMATION REPORT (ESTIMATION ONLY — NO NI TEST)
+Strictly Unseen Subjects (24 locked) AND Unseen Clips (4 clip folds)
+======================================================================
+GPU Jobs Completed: 108/108 | Spare-seed substitutions: 0 | All-attempts-failed: 0
+
+--- 1. LOCKED-24 LEADERBOARD (ORDER-THEN-SEED AVERAGED) ---
+      Target         Model     Variant  n_sub   BAcc  BAcc_95lo  BAcc_95hi   AUC  AUC_95lo  AUC_95hi
+COMPOSITE_SR    CBraMod_FT AsPublished     24 51.418     49.552     53.190 0.522     0.494     0.549
+COMPOSITE_SR    CBraMod_FT  Calibrated     24 51.366     48.901     53.775 0.524     0.494     0.555
+COMPOSITE_SR CBraMod_Probe AsPublished     24 51.006     48.647     53.435 0.518     0.482     0.554
+COMPOSITE_SR CBraMod_Probe  Calibrated     24 52.357     50.048     54.586 0.538     0.509     0.566
+COMPOSITE_SR  EEGConformer AsPublished     24 51.784     50.280     53.333 0.547     0.515     0.580
+COMPOSITE_SR  EEGConformer  Calibrated     24 54.981     52.224     57.732 0.562     0.527     0.598
+COMPOSITE_SR      EEGNet82 AsPublished     24 50.705     49.159     52.337 0.510     0.478     0.540
+COMPOSITE_SR      EEGNet82  Calibrated     24 51.482     48.874     53.950 0.519     0.489     0.548
+COMPOSITE_SR    FrozenEdge  Calibrated     24 54.144     50.919     57.309 0.565     0.527     0.607
+     arousal    CBraMod_FT AsPublished     24 51.027     48.275     53.447 0.521     0.477     0.561
+     arousal    CBraMod_FT  Calibrated     24 50.911     47.231     54.368 0.516     0.471     0.560
+     arousal CBraMod_Probe AsPublished     24 53.103     49.344     57.016 0.537     0.474     0.602
+     arousal CBraMod_Probe  Calibrated     24 51.709     48.605     54.677 0.547     0.509     0.581
+     arousal  EEGConformer AsPublished     24 51.371     49.317     53.670 0.534     0.487     0.578
+     arousal  EEGConformer  Calibrated     24 54.467     50.490     58.403 0.552     0.501     0.601
+     arousal      EEGNet82 AsPublished     24 50.896     48.041     53.497 0.503     0.449     0.554
+     arousal      EEGNet82  Calibrated     24 51.756     47.576     55.855 0.523     0.472     0.572
+     arousal    FrozenEdge  Calibrated     24 51.008     47.112     54.850 0.522     0.464     0.582
+     valence    CBraMod_FT AsPublished     24 51.331     49.074     53.704 0.537     0.506     0.570
+     valence    CBraMod_FT  Calibrated     24 54.109     51.350     56.906 0.562     0.522     0.604
+     valence CBraMod_Probe AsPublished     24 48.090     44.097     52.257 0.500     0.453     0.545
+     valence CBraMod_Probe  Calibrated     24 54.225     50.579     57.812 0.553     0.506     0.598
+     valence  EEGConformer AsPublished     24 56.424     53.704     59.375 0.617     0.570     0.665
+     valence  EEGConformer  Calibrated     24 61.420     57.658     65.259 0.628     0.578     0.677
+     valence      EEGNet82 AsPublished     24 55.266     52.834     57.812 0.581     0.545     0.615
+     valence      EEGNet82  Calibrated     24 55.556     52.488     58.835 0.581     0.538     0.622
+     valence    FrozenEdge  Calibrated     24 60.822     55.786     65.914 0.642     0.589     0.698
+valence_self    CBraMod_FT AsPublished     24 51.809     49.836     53.819 0.523     0.496     0.552
+valence_self    CBraMod_FT  Calibrated     24 51.822     48.915     54.575 0.532     0.493     0.569
+valence_self CBraMod_Probe AsPublished     24 48.909     46.219     51.494 0.499     0.464     0.531
+valence_self CBraMod_Probe  Calibrated     24 53.005     49.744     56.061 0.530     0.485     0.575
+valence_self  EEGConformer AsPublished     24 52.198     49.270     54.687 0.561     0.513     0.606
+valence_self  EEGConformer  Calibrated     24 55.495     51.521     59.314 0.571     0.520     0.618
+valence_self      EEGNet82 AsPublished     24 50.515     49.181     52.057 0.516     0.488     0.543
+valence_self      EEGNet82  Calibrated     24 51.209     48.522     54.053 0.515     0.482     0.549
+valence_self    FrozenEdge  Calibrated     24 57.281     52.952     61.624 0.608     0.559     0.657
+
+--- 2. LOCKED-24 PAIRED ESTIMATION (Edge - Contender) vs UNLOCKED DIRECTION ---
+      Target                Comparator  n_sub  L24_Edge  L24_Comp  L24_Diff      SD  CI90_lo  CI90_hi  CI95_lo  CI95_hi  Unlocked_Diff  Direction_Agrees  L24_Diff_AUC
+COMPOSITE_SR    CBraMod_FT_AsPublished     24   54.1444   51.4179    2.7264  9.3084  -0.3253   5.7426  -0.8264   6.2394         2.1460              True        0.0431
+COMPOSITE_SR     CBraMod_FT_Calibrated     24   54.1444   51.3663    2.7781  9.2289  -0.2504   5.8308  -0.8432   6.4156         1.4816              True        0.0415
+COMPOSITE_SR CBraMod_Probe_AsPublished     24   54.1444   51.0058    3.1385 11.0713  -0.4373   6.7525  -0.9607   7.5178         3.0580              True        0.0471
+COMPOSITE_SR  CBraMod_Probe_Calibrated     24   54.1444   52.3568    1.7876  9.7893  -1.2503   4.9489  -1.8646   5.7035         1.0009              True        0.0267
+COMPOSITE_SR  EEGConformer_AsPublished     24   54.1444   51.7843    2.3601  7.6978  -0.1343   4.8609  -0.6648   5.2483         1.1112              True        0.0176
+COMPOSITE_SR   EEGConformer_Calibrated     24   54.1444   54.9810   -0.8366  6.3030  -2.8584   1.2653  -3.1749   1.6994        -1.2285              True        0.0033
+COMPOSITE_SR      EEGNet82_AsPublished     24   54.1444   50.7054    3.4390  7.4484   1.1485   5.9572   0.7056   6.4258         2.6791              True        0.0556
+COMPOSITE_SR       EEGNet82_Calibrated     24   54.1444   51.4824    2.6619  7.6971   0.1327   5.1976  -0.3370   5.6835         1.5845              True        0.0461
+     arousal    CBraMod_FT_AsPublished     24   51.0081   51.0266   -0.0185 12.2047  -3.9551   4.0134  -4.5050   4.6779         1.2180             False        0.0011
+     arousal     CBraMod_FT_Calibrated     24   51.0081   50.9111    0.0970 12.3167  -3.8409   4.1766  -4.7661   5.1802         1.3742              True        0.0063
+     arousal CBraMod_Probe_AsPublished     24   51.0081   53.1029   -2.0948 14.0628  -6.6666   2.5400  -7.3514   3.4230         2.0990             False       -0.0156
+     arousal  CBraMod_Probe_Calibrated     24   51.0081   51.7086   -0.7005 10.6280  -4.0118   2.8864  -4.6873   3.5111        -0.0632              True       -0.0249
+     arousal  EEGConformer_AsPublished     24   51.0081   51.3707   -0.3626 11.7097  -4.1233   3.5157  -4.8592   4.2206         1.2500             False       -0.0121
+     arousal   EEGConformer_Calibrated     24   51.0081   54.4671   -3.4590  8.9750  -6.3514  -0.5445  -6.9897   0.0918        -0.2108              True       -0.0307
+     arousal      EEGNet82_AsPublished     24   51.0081   50.8957    0.1124  8.7113  -2.6761   3.1061  -3.1814   3.7092         1.4862              True        0.0185
+     arousal       EEGNet82_Calibrated     24   51.0081   51.7555   -0.7474  9.4845  -3.8155   2.3451  -4.4658   2.7866         0.3529             False       -0.0013
+     valence    CBraMod_FT_AsPublished     24   60.8218   51.3310    9.4907 11.5527   5.4977  13.2523   4.7454  13.8889         8.2772              True        0.1047
+     valence     CBraMod_FT_Calibrated     24   60.8218   54.1088    6.7130 11.5131   2.8154  10.3983   1.8519  11.0933         6.1401              True        0.0801
+     valence CBraMod_Probe_AsPublished     24   60.8218   48.0903   12.7315 13.3260   8.4491  17.0718   7.8704  17.8819         9.2593              True        0.1422
+     valence  CBraMod_Probe_Calibrated     24   60.8218   54.2245    6.5972 13.6037   2.2569  11.1690   1.6782  12.2685         5.7941              True        0.0887
+     valence  EEGConformer_AsPublished     24   60.8218   56.4236    4.3981 10.5827   1.0417   7.8704   0.4051   8.5648         3.1145              True        0.0257
+     valence   EEGConformer_Calibrated     24   60.8218   61.4198   -0.5980  9.4835  -3.6661   2.5656  -4.1474   3.2219        -2.1932              True        0.0142
+     valence      EEGNet82_AsPublished     24   60.8218   55.2662    5.5556 10.8205   2.1962   9.2593   1.6782  10.2431         6.9865              True        0.0611
+     valence       EEGNet82_Calibrated     24   60.8218   55.5556    5.2662 10.7191   1.9088   8.8744   1.3503   9.6070         6.3178              True        0.0616
+valence_self    CBraMod_FT_AsPublished     24   57.2807   51.8093    5.4713 12.0640   1.5452   9.3619   0.8217   9.9955         2.8428              True        0.0851
+valence_self     CBraMod_FT_Calibrated     24   57.2807   51.8215    5.4591 12.5553   1.1962   9.7593   0.5326  10.4049         1.4235              True        0.0768
+valence_self CBraMod_Probe_AsPublished     24   57.2807   48.9088    8.3719 12.5879   4.4775  12.6997   3.7570  13.4765         4.0102              True        0.1098
+valence_self  CBraMod_Probe_Calibrated     24   57.2807   53.0049    4.2757 15.2061  -0.2090   9.4525  -1.1785  10.5461         2.2760              True        0.0783
+valence_self  EEGConformer_AsPublished     24   57.2807   52.1978    5.0828  9.2848   2.1837   8.2323   1.6975   8.7638         0.6682              True        0.0474
+valence_self   EEGConformer_Calibrated     24   57.2807   55.4949    1.7857 11.2604  -1.8113   5.5648  -2.3972   6.3166        -2.4122             False        0.0373
+valence_self      EEGNet82_AsPublished     24   57.2807   50.5150    6.7656 10.7445   3.3960  10.3668   2.7091  10.8840         3.6553              True        0.0927
+valence_self       EEGNet82_Calibrated     24   57.2807   51.2093    6.0713 13.1461   2.0811  10.2829   1.0031  11.1913         2.5445              True        0.0935

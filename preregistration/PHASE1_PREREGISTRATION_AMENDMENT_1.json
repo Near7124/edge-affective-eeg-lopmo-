@@ -1,0 +1,21 @@
+{
+  "amendment_items": {
+    "1_live_edge_causal_bad_channel_guard": "Forensic audit of faced_sub-030 revealed 3 railed electrodes (Oz ~16,143 uV, PO4 ~4,786 uV, T7 ~2,674 uV) that caused naive mean-CAR to fail (|r|=0.029). Therefore, the deployable live edge pipeline explicitly requires an instantaneous spatial-median reference plus a strictly causal 2-second EMA-RMS geodesic bad-channel guard (verified 0.0 future-sample leakage on real sub-030 EEG) before final CAR and feature extraction.",
+    "2_symmetric_12ch_only_secondary_suite_caches": "To eliminate the 12-channel asymmetry discovered prior to training (where T7 on sub-030 was interpolated using 30-ch neighbors in faced_clean.h5 but spread via mean-CAR in faced_200hz.h5's un-interpolated eeg_12), ALL contenders on the secondary HW_12ch_CAR suite now read from strictly symmetric, 12-channel-only caches: unified_cache_v1/faced_12ch_strict_128hz.h5 (Edge, EEGNet-8,2, EEG-Conformer) and unified_cache_200hz/faced_12ch_strict_200hz.h5 (CBraMod Probe & FT). Both apply identical 12-ch-only spatial-median referencing, 12-ch-only geodesic bad-channel interpolation (1<=n_bad<=2), 250 uV tanh clip, and 12-ch CAR with zero 30-channel information.",
+    "3_primary_endpoint_unchanged": "The primary Phase-1 endpoint (FACED 30-ch Complete-Crossed 4x4 LOPMO COMPOSITE_SR, n=94, -2.5 pp shifted Wilcoxon NI test vs CBraMod FT Calibrated + component guard) is 100% UNCHANGED by this amendment."
+  },
+  "created_local": "2026-12-05 00:15:54",
+  "parent_preregistration_file": "PHASE1_PREREGISTRATION.json",
+  "parent_preregistration_sha256": "4dd8f4094bf9dbfae704b8f2b7d5bd83236562dbac8c6bd090abab208788b987",
+  "schema_version": "phase1_prereg_amendment_1.0",
+  "symmetric_12ch_verification_summary": {
+    "median_12ch_200_vs_128_r": 0.9865188084125494,
+    "median_rms_128_uv": 6.74655949659094,
+    "median_rms_200_uv": 9.923825749400223,
+    "min_12ch_200_vs_128_r": 0.7424919083887606,
+    "n_trials": 3444,
+    "p99_rms_128_uv": 12.035967778633106,
+    "p99_rms_200_uv": 22.954063740818444
+  },
+  "timing_attestation": "Created and hashed BEFORE any Phase-1 training or contender evaluation began."
+}

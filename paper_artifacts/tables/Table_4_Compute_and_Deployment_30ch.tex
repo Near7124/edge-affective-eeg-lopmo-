@@ -1,0 +1,19 @@
+% Table 4: 30-Channel Compute & Real-Device Deployment (BJML booktabs)
+\begin{table}[htbp]
+\centering
+\caption{Hardware-independent computational complexity and isolated-process single-thread runtime footprint (30 channels, per 10 s window, median [min--max] across $3 \times 10\text{ s}$ runs under \texttt{v3.1} with 54.0 Hz FIR cutoff and \texttt{OMP\_NUM\_THREADS=1}). Smartphone values reflect synthetic-input benchmarking on an OPPO A38 (MediaTek Helio G85, Android 15); PyTorch RSS includes $\approx 400\text{ MB}$ runtime library overhead, and workstation timings reflect unpinned hybrid P/E-core affinity on an Intel Core i9-13900K (128 GB RAM).}
+\label{tab:compute_deployment_30ch}
+\small
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Pipeline / Model} & \textbf{Runtime} & \textbf{Deployed Params} & \textbf{Weights (KB)} & \textbf{E2E MFLOPs (NN MMACs)} & \textbf{PC 1-Thr E2E (ms)} & \textbf{PC Peak RSS (MB)} & \textbf{Phone 1-Thr E2E (ms)} & \textbf{Phone RTF} \\
+\midrule
+Shared 128 Hz Front-End & NumPy/SciPy (Torch-free) & 0 & 0.00 & 7.37 (---) & 3.98 [3.91-4.15] & 101.6 & 41.84 [41.78-42.03] & 0.0042 \\
+\textbf{FrozenEdge (Cal)} & NumPy/SciPy (Torch-free) & 541 & 2.11 & 9.72 (---) & 5.14 [4.91-5.26] & 102.3 & 54.14 [53.95-55.17] & 0.0054 (185$\times$ RT) \\
+\texttt{EEGNet-8,2} (Cal) & PyTorch (CPU / CUDA) & 1,649 & 6.44 & 48.28 (20.5) & 6.38 [6.31-6.53] & 420.2 & --- & --- \\
+\texttt{EEG-Conformer} (Cal) & PyTorch (CPU / CUDA) & 169,161 & 660.79 & 227.75 (110.2) & 8.58 [8.52-8.72] & 421.6 & --- & --- \\
+\texttt{CBraMod-FT} (MeanPool) & PyTorch (CPU / CUDA) & 4,924,201 & 19235.16 & 3000.16 (1494.8) & 39.99 [39.77-40.13] & 433.9 & --- & --- \\
+\texttt{CBraMod-AllPatch} & PyTorch (CPU / CUDA) & 125,286,201 & 489399.22 & 3240.88 (1615.2) & 55.27 [54.61-55.64] & 914.9 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

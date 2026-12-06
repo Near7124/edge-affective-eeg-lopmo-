@@ -1,0 +1,7 @@
+Band_Group,Valence_Weight_Share_%,Arousal_Weight_Share_%
+Delta (1-4 Hz),15.51,14.688
+Theta (4-8 Hz),18.268,16.942
+Alpha (8-13 Hz),17.834,16.67
+Beta (13-30 Hz),15.813,16.101
+Gamma EMG (30-45 Hz),14.245,15.709
+Hjorth (Time-Domain),18.33,19.89

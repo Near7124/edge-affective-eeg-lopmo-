@@ -1,0 +1,22 @@
+% Table 1: Cohorts, Suites, Label Binarization & Class Balance (BJML booktabs)
+\begin{table}[htbp]
+\centering
+\caption{Experimental cohorts, evaluation suites, label binarization thresholds, and trial-level class balance. Single-class subjects (zero positive or zero negative trials on an axis) are excluded from per-subject balanced accuracy on that axis, yielding $n=94$ subjects with both valid self-report axes for the primary composite endpoint.}
+\label{tab:cohorts_suites}
+\small
+\begin{tabular}{p{3.1cm}p{2.5cm}p{2.6cm}cc}
+\toprule
+\textbf{Suite / Cohort} & \textbf{Dataset \& Montage} & \textbf{Split Protocol} & \textbf{Valid Subjects ($n$)} & \textbf{Binarization \& Positive Class Share} \\
+\midrule
+FACED Primary LOPMO (Unlocked) & FACED (30 ch, 128/200 Hz, 28 clips/sub) & Complete-crossed $4 \times 4$ subject $\times$ clip LOPMO (16 cells $\times$ 3 orders) & 94 (Composite); 95 Val; 95 Aro; 99 Clip-Val & Self-report $\ge 3.5$ (1--7 scale): 41.7\% Val, 52.8\% Aro; Clip-Val (pos vs. neg, neutral excl.): 50.0\% [Confirmatory / Estimation] \\
+\addlinespace
+DEAP Cross-Dataset LOPMO & DEAP (32 ch, 128/200 Hz, 40 trials/sub) & Complete-crossed $4 \times 4$ subject $\times$ stimulus LOPMO (16 cells, chron.) & 32 (Composite, Val, Aro) & Self-report $\ge 5.0$ (1--9 SAM scale): 56.6\% Val, 58.9\% Aro [Estimation] \\
+\addlinespace
+FACED Cross-Hardware (\texttt{HW\_30ch}) & FACED: \texttt{1000Hz\_HEO} ($n=55$) $\rightarrow$ \texttt{250Hz\_A1A2} ($n=44$) & Cross-acquisition hardware shift (30 common channels) & 43 (Composite); 44 Val, Aro, Clip-Val & Same FACED thresholds; designed to prevent hardware leakage [Estimation] \\
+\addlinespace
+FACED Wearable Montage (\texttt{HW\_12ch\_strict}) & FACED 12-ch symmetric subset (Fp1/2, F3/4, C3/4, P3/4, O1/2, T7/8) & Same cross-hardware split using shared 30-ch $\rightarrow$ 12-ch causal guard mask & 43 (Composite); 44 Val, Aro, Clip-Val & Same FACED thresholds; tests wearable electrode reduction [Estimation] \\
+\addlinespace
+FACED Locked-24 Holdout & FACED (30 ch, 24 pre-frozen test subs; 99 unlocked train) & Unseen subjects ($n=24$) $\times$ 4 unseen clip folds $\times$ 3 orders & 24 (Composite, Val, Aro, Clip-Val) & Self-report: 50.9\% Val, 59.4\% Aro; Clip-Val: 50.0\% [Single-Shot Confirmation] \\
+\bottomrule
+\end{tabular}
+\end{table}

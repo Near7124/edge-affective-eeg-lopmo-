@@ -1,0 +1,24 @@
+% Table 2: Pre-Registration Governance Summary (BJML booktabs)
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered statistical analysis plan, timestamped amendments, and classification of confirmatory versus estimation and post-hoc analyses.}
+\label{tab:prereg_summary}
+\small
+\begin{tabular}{p{3.2cm}p{5.6cm}p{5.2cm}}
+\toprule
+\textbf{Governance Element} & \textbf{Pre-Registered Specification / Modification} & \textbf{Timing, Rationale \& Analytical Role} \\
+\midrule
+Primary Hypothesis \& Endpoint & \texttt{FrozenEdge(trial\_ms\_n4)} (541 params) is non-inferior to \texttt{CBraMod\_FT(Calibrated)} (4.92M params) on unlocked FACED $4 \times 4$ LOPMO $\text{COMPOSITE\_SR} = \frac{1}{2}(\text{BAcc}_{\text{val}} + \text{BAcc}_{\text{aro}})$ ($n=94$). & Locked prior to Phase-1 training (\texttt{PHASE1\_PREREGISTRATION.json}). \textbf{Sole confirmatory hypothesis test} ($\alpha = 0.05$). \\
+\addlinespace
+Non-Inferiority Margin \& Decision Rule & Margin $\Delta_{\text{NI}} = -2.5\text{ pp}$. Declare NI iff: (1) one-sided Wilcoxon signed-rank test on $(d_s + 2.5) > 0$ yields $p < 0.05$, AND (2) component guard holds ($\bar{d}_{\text{val}} \ge -2.5\text{ pp}$ and $\bar{d}_{\text{aro}} \ge -2.5\text{ pp}$). & Prevents an extreme gain on one affect axis from masking collapse on the other axis. \\
+\addlinespace
+Amendment 1 & Forensic repair of session-long railed channels on \texttt{faced\_sub-030} ($90.69\% \rightarrow 0.00\%$ over $\pm 250\,\mu\text{V}$ cap) and locked 12-channel wearable montage definition. & Executed after cache inspection and prior to Phase-1 GPU training (\texttt{AMENDMENT\_1.json}). \\
+\addlinespace
+Amendment 2 & Filter-first causal guard (50 Hz notch + 4th-order bandpass prior to causal 2 s EMA-RMS detection) and shared 30-ch $\rightarrow$ 12-ch mask eliminating 358 mask mismatches ($358 \rightarrow 0$). & Executed prior to Phase-1 GPU training (\texttt{AMENDMENT\_2.json}); verified by $0/16$ Holm-significant differences vs. offline zero-phase filtering. \\
+\addlinespace
+Secondary \& Holdout Suites & Secondary comparators (\texttt{EEG-Conformer}, \texttt{EEGNet-8,2}, \texttt{CBraMod\_Probe}), DEAP LOPMO ($n=32$), hardware/montage shifts ($n=43$), and Locked-24 holdout ($n=24$). & \textbf{Estimation only} (point estimates, 90\%/95\% bootstrap CIs, and direction agreement; no secondary $p$-values). \\
+\addlinespace
+Post-Hoc Sensitivity Note 1 & Evaluates official 125.3M flattened head (\texttt{CBraMod\_AllPatch}) under identical Phase-1 LOPMO hyperparameters after 9-class sanity check 6C revealed mean-pool head bottleneck. & Hashed prior to execution (\texttt{SENSITIVITY\_NOTE\_1.json}); \textbf{strictly post-hoc sensitivity analysis} (does not alter primary NI verdict). \\
+\bottomrule
+\end{tabular}
+\end{table}

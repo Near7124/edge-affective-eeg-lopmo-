@@ -1,0 +1,7 @@
+Channels,task,Component,Model,Phone_Runs,Phone_Iters,Phone_Lat_med_ms_10s,Phone_Lat_min_ms,Phone_Lat_max_ms,Phone_Peak_RSS_med_MB,Phone_RT_Speedup
+30,frontend_128,FrontEnd_CausalGuard_128Hz,Shared_128Hz_FrontEnd,3,718,41.835,41.779,42.026,105.84,239.0343014222541
+30,edge_model_only,ModelOnly_Tokens_EBCSN_LR,FrozenEdge_Calibrated,3,2382,12.671,12.332,12.805,106.17,789.2036934732855
+30,edge_end_to_end,Total_EndToEnd_128Hz,FrozenEdge_Calibrated,3,553,54.143,53.949,55.169,106.04,184.69608259608813
+12,frontend_128,FrontEnd_CausalGuard_128Hz,Shared_128Hz_FrontEnd,3,1481,20.179,20.056,20.589,104.03,495.56469597105905
+12,edge_model_only,ModelOnly_Tokens_EBCSN_LR,FrozenEdge_Calibrated,3,4472,6.768,6.529,6.842,104.4,1477.5413711583924
+12,edge_end_to_end,Total_EndToEnd_128Hz,FrozenEdge_Calibrated,3,1135,26.36,25.67,27.451,104.61,379.36267071320185

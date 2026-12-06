@@ -1,0 +1,64 @@
+======================================================================
+POST-HOC DEFENSES & TWO-ARM SANITY CHECK (EXPLICITLY LABELED POST-HOC)
+======================================================================
+
+--- 6A. CONVERGENCE AUDIT (ALL MODELS: best_epoch, % >= 28 CAP, % <= 2 EARLY STALL) ---
+       Model          Suite Dataset       Target  n_jobs  med_ep  p25_ep  p75_ep  pct_ep_ge_28  pct_ep_le_2  med_val_BAcc  mean_val_BAcc  n_sub  n_fail
+  CBraMod_FT HW_12ch_strict   faced      arousal       3     7.0    7.00    7.50          0.00         0.00         55.33          55.35      0       0
+  CBraMod_FT HW_12ch_strict   faced      valence       3    20.0   11.00   20.50          0.00        33.33         70.83          67.53      0       0
+  CBraMod_FT HW_12ch_strict   faced valence_self       3     5.0    3.00   13.50          0.00        33.33         51.49          54.55      0       0
+  CBraMod_FT        HW_30ch   faced      arousal       3     5.0    4.50    5.50          0.00         0.00         54.01          53.67      0       0
+  CBraMod_FT        HW_30ch   faced      valence       3    13.0   12.50   13.50          0.00         0.00         67.71          67.71      0       0
+  CBraMod_FT        HW_30ch   faced valence_self       3     3.0    2.00   10.50          0.00        33.33         52.69          54.15      0       0
+  CBraMod_FT      LOPMO_4x4    deap      arousal      48     8.0    4.00   11.00          0.00        14.58         54.33          54.90      5       2
+  CBraMod_FT      LOPMO_4x4    deap      valence      48    11.0    7.75   15.25          0.00         8.33         56.27          56.35      1       1
+  CBraMod_FT      LOPMO_4x4   faced      arousal      48     5.5    3.00    9.25          0.00        18.75         56.31          55.95      0       0
+  CBraMod_FT      LOPMO_4x4   faced      valence      48    15.0    9.75   23.00          2.08         6.25         66.67          65.78      0       0
+  CBraMod_FT      LOPMO_4x4   faced valence_self      48     9.0    6.00   14.00          0.00         8.33         56.65          56.58      0       0
+EEGConformer HW_12ch_strict   faced      arousal       3     2.0    1.50    2.00          0.00       100.00         54.60          53.34      0       0
+EEGConformer HW_12ch_strict   faced      valence       3     7.0    6.50    7.50          0.00         0.00         63.02          63.72      0       0
+EEGConformer HW_12ch_strict   faced valence_self       3     6.0    5.50   11.00          0.00         0.00         57.77          58.21      0       0
+EEGConformer        HW_30ch   faced      arousal       3    13.0    8.00   13.50          0.00         0.00         55.99          55.55      0       0
+EEGConformer        HW_30ch   faced      valence       3    16.0   12.50   17.00          0.00         0.00         64.58          64.41      0       0
+EEGConformer        HW_30ch   faced valence_self       3     9.0    8.00    9.00          0.00         0.00         57.78          58.08      0       0
+EEGConformer      LOPMO_4x4    deap      arousal      48     6.0    4.00   11.00          0.00        20.83         56.72          57.19      0       0
+EEGConformer      LOPMO_4x4    deap      valence      48     6.0    3.00    9.25          0.00        14.58         58.10          58.58      0       0
+EEGConformer      LOPMO_4x4   faced      arousal      48     7.0    3.00   10.25          0.00        22.92         55.92          55.96      0       0
+EEGConformer      LOPMO_4x4   faced      valence      48     7.0    4.00   10.00          0.00        12.50         67.68          68.12      0       0
+EEGConformer      LOPMO_4x4   faced valence_self      48     7.0    4.00   13.00          0.00        20.83         58.02          58.17      0       0
+    EEGNet82 HW_12ch_strict   faced      arousal       3     5.0    3.50    7.50          0.00        33.33         52.39          52.39      0       0
+    EEGNet82 HW_12ch_strict   faced      valence       3     3.0    2.50    3.50          0.00        33.33         60.42          60.24      0       0
+    EEGNet82 HW_12ch_strict   faced valence_self       3     9.0    8.00   12.50          0.00         0.00         51.69          51.22      0       0
+    EEGNet82        HW_30ch   faced      arousal       3     6.0    4.00    6.50          0.00        33.33         51.72          52.39      0       0
+    EEGNet82        HW_30ch   faced      valence       3    13.0   13.00   16.00          0.00         0.00         60.42          60.94      0       0
+    EEGNet82        HW_30ch   faced valence_self       3    10.0    8.50   11.50          0.00         0.00         56.66          55.79      0       0
+    EEGNet82      LOPMO_4x4    deap      arousal      48     5.5    2.00    8.25          0.00        29.17         54.72          54.84      0       0
+    EEGNet82      LOPMO_4x4    deap      valence      48     7.0    4.00   12.25          0.00        20.83         57.86          57.96      0       0
+    EEGNet82      LOPMO_4x4   faced      arousal      48     6.0    3.00    9.00          0.00        18.75         54.98          55.16      0       0
+    EEGNet82      LOPMO_4x4   faced      valence      48    10.0    4.75   14.25          0.00        12.50         65.15          65.28      0       0
+    EEGNet82      LOPMO_4x4   faced valence_self      48     4.0    2.00    8.25          2.08        27.08         55.27          55.54      0       0
+
+--- 6B. POST-HOC DEAP CBraMod_FT SENSITIVITY (EXCLUDING 3 COLLAPSED JOBS) ---
+                Set     Variant  Valence_BAcc  Arousal_BAcc  COMPOSITE_SR
+      ITT_All96Jobs AsPublished        53.570        51.054        52.312
+      ITT_All96Jobs  Calibrated        55.968        52.721        54.345
+PostHoc_Excl3Failed AsPublished        53.612        51.191        52.401
+PostHoc_Excl3Failed  Calibrated        56.025        52.583        54.304
+
+--- 6C. POST-HOC TWO-ARM CBraMod NATIVE-SETUP SANITY CHECK (FACED 9-CLASS SUBJECT-ONLY, 80/20/23) ---
+  Verified published reference (Wang et al., ICLR 2025, arXiv:2412.07236 Table 2, chance=11.11%):
+    BAcc = 55.09 +/- 0.89% | Cohen's Kappa = 0.5041 +/- 0.0122 | Weighted F1 = 56.18 +/- 0.93%
+  Preprocessing note: Uses our verified 30-ch 200 Hz cache (spatial-median ref, bad-ch interpolation, 350 uV tanh)
+    rather than the 32-ch official processed FACED release used in Wang et al.
+                       Arm  Seed  Best_Ep  Test_9Class_BAcc_%  Test_Weighted_F1_%  Test_Kappa
+  Arm1_Phase1_MeanPoolHead    42       23              17.110              14.959       0.069
+  Arm1_Phase1_MeanPoolHead  1024       30              21.122              18.962       0.112
+  Arm1_Phase1_MeanPoolHead  2026       24              21.551              19.956       0.117
+Arm2_Official_AllPatchHead    42       25              45.988              45.624       0.388
+Arm2_Official_AllPatchHead  1024       31              47.491              47.088       0.405
+Arm2_Official_AllPatchHead  2026       32              44.901              44.484       0.375
+
+  Arm Means (3 seeds):
+                       Arm  Test_9Class_BAcc_%  Test_Weighted_F1_%  Test_Kappa
+  Arm1_Phase1_MeanPoolHead              19.928              17.959       0.099
+Arm2_Official_AllPatchHead              46.126              45.732       0.389

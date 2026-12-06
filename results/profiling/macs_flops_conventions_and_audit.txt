@@ -1,0 +1,49 @@
+======================================================================
+HARDWARE-INDEPENDENT FLOPs & MACs AUDIT (v2 — MHA FASTPATH DISABLED)
+PyTorch 2.6.0+cu124 | FlopCounterMode verified: 1 MAC = 2 FLOPs | MHA self-test: PASS
+======================================================================
+
+--- DYNAMICALLY VERIFIED FRONT-END & EDGE PIPELINE PARAMETERS ---
+  128 Hz Front-End (250->128): notch=1 biquad, BP=4 biquads, FIR=2001 taps (up=64, down=125, eff=31.266 taps/out, cutoff=54.0 Hz)
+  200 Hz Front-End (250->200): notch=1 biquad, BP=4 biquads, FIR=125 taps (up=4, down=5, eff=31.25 taps/out, cutoff=85.0 Hz)
+  FrozenEdge (128 Hz, 10s)   : 4 windows x 512 samples (4 s win, 2 s hop; single-scale; `ms` = mean+second-moment EB-CSN)
+  Analytical conventions     : biquad=9 FLOPs/samp/sec; spatial median=C*log2(C)+C; guard=30 FLOPs/samp (sqrt/log/tanh=1 FLOP); rFFT=2.5*N*log2(N); bad-ch interpolation excluded (data-dependent, 0 on clean EEG).
+
+--- NEURAL OP BREAKDOWN (C = 30 ch, per 10s segment) ---
+  EEGNet82_Calibrated       | d_pen= 64 | NetParams=      1,714 | CalParams=      1,779 (DeployedNoCls=      1,649) | NN=  40.911 MFLOPs (  20.456 MMACs) | fft_extra=0.000 | ops={'aten.convolution': 40910784, 'aten.addmm': 256}
+  EEGConformer_Calibrated   | d_pen= 40 | NetParams=    169,202 | CalParams=    169,243 (DeployedNoCls=    169,161) | NN= 220.382 MFLOPs ( 110.191 MMACs) | fft_extra=0.000 | ops={'aten.convolution': 196188800, 'aten.addmm': 18201760, 'aten._scaled_dot_product_flash_attention_for_cpu': 5991360}
+  CBraMod_FT_MeanPool_Cal   | d_pen=200 | NetParams=  4,924,402 | CalParams=  4,924,603 (DeployedNoCls=  4,924,201) | NN=2989.641 MFLOPs (1494.820 MMACs) | fft_extra=1.147 | ops={'aten.convolution': 39840000, 'aten.addmm': 2460200800, 'aten.mm': 432000000, 'aten._scaled_dot_product_flash_attention_for_cpu': 57600000}
+  CBraMod_AllPatch_Cal      | d_pen=200 | NetParams=125,286,402 | CalParams=125,286,603 (DeployedNoCls=125,286,201) | NN=3230.361 MFLOPs (1615.180 MMACs) | fft_extra=1.147 | ops={'aten.convolution': 39840000, 'aten.addmm': 2700920800, 'aten.mm': 432000000, 'aten._scaled_dot_product_flash_attention_for_cpu': 57600000}
+
+--- NEURAL OP BREAKDOWN (C = 12 ch, per 10s segment) ---
+  EEGNet82_Calibrated       | d_pen= 64 | NetParams=      1,426 | CalParams=      1,491 (DeployedNoCls=      1,361) | NN=  16.562 MFLOPs (   8.281 MMACs) | fft_extra=0.000 | ops={'aten.convolution': 16561536, 'aten.addmm': 256}
+  EEGConformer_Calibrated   | d_pen= 40 | NetParams=    140,402 | CalParams=    140,443 (DeployedNoCls=    140,361) | NN= 102.820 MFLOPs (  51.410 MMACs) | fft_extra=0.000 | ops={'aten.convolution': 78627200, 'aten.addmm': 18201760, 'aten._scaled_dot_product_flash_attention_for_cpu': 5991360}
+  CBraMod_FT_MeanPool_Cal   | d_pen=200 | NetParams=  4,924,402 | CalParams=  4,924,603 (DeployedNoCls=  4,924,201) | NN=1185.537 MFLOPs ( 592.768 MMACs) | fft_extra=0.459 | ops={'aten.convolution': 15936000, 'aten.addmm': 984128800, 'aten.mm': 172800000, 'aten._scaled_dot_product_flash_attention_for_cpu': 12672000}
+  CBraMod_AllPatch_Cal      | d_pen=200 | NetParams= 53,286,402 | CalParams= 53,286,603 (DeployedNoCls= 53,286,201) | NN=1282.257 MFLOPs ( 641.128 MMACs) | fft_extra=0.459 | ops={'aten.convolution': 15936000, 'aten.addmm': 1080848800, 'aten.mm': 172800000, 'aten._scaled_dot_product_flash_attention_for_cpu': 12672000}
+
+--- COMPLETE HARDWARE-INDEPENDENT COMPUTE TABLE ---
+ Channels                   Model          Scope                         Method  d_pen  Net_Params  Deployed_Params  Cal_Total_Params  MFLOPs_10s  NN_MMACs_10s  MFLOPs_60s
+       30   Shared_128Hz_FrontEnd  FrontEnd_Only            Analytical_Estimate    NaN           0                0                 0       7.371           NaN      44.224
+       30   Shared_200Hz_FrontEnd  FrontEnd_Only            Analytical_Estimate    NaN           0                0                 0       9.368           NaN      56.205
+       30   FrozenEdge_Calibrated     Model_Only            Analytical_Estimate  540.0         541              541               541       2.345           NaN      14.071
+       30   FrozenEdge_Calibrated Total_EndToEnd            Analytical_Estimate  540.0         541              541               541       9.716           NaN      58.295
+       30     EEGNet82_Calibrated     Model_Only       Measured_FlopCounterMode   64.0        1714             1649              1779      40.912        20.456     245.473
+       30     EEGNet82_Calibrated Total_EndToEnd Measured_NN_plus_Analytical_FE   64.0        1714             1649              1779      48.283        20.456     289.697
+       30 EEGConformer_Calibrated     Model_Only       Measured_FlopCounterMode   40.0      169202           169161            169243     220.383       110.191    1322.296
+       30 EEGConformer_Calibrated Total_EndToEnd Measured_NN_plus_Analytical_FE   40.0      169202           169161            169243     227.753       110.191    1366.520
+       30 CBraMod_FT_MeanPool_Cal     Model_Only       Measured_FlopCounterMode  200.0     4924402          4924201           4924603    2990.791      1494.820   17944.745
+       30 CBraMod_FT_MeanPool_Cal Total_EndToEnd Measured_NN_plus_Analytical_FE  200.0     4924402          4924201           4924603    3000.158      1494.820   18000.950
+       30    CBraMod_AllPatch_Cal     Model_Only       Measured_FlopCounterMode  200.0   125286402        125286201         125286603    3231.511      1615.180   19389.065
+       30    CBraMod_AllPatch_Cal Total_EndToEnd Measured_NN_plus_Analytical_FE  200.0   125286402        125286201         125286603    3240.878      1615.180   19445.270
+       12   Shared_128Hz_FrontEnd  FrontEnd_Only            Analytical_Estimate    NaN           0                0                 0       2.909           NaN      17.453
+       12   Shared_200Hz_FrontEnd  FrontEnd_Only            Analytical_Estimate    NaN           0                0                 0       3.708           NaN      22.245
+       12   FrozenEdge_Calibrated     Model_Only            Analytical_Estimate  216.0         217              217               217       0.938           NaN       5.628
+       12   FrozenEdge_Calibrated Total_EndToEnd            Analytical_Estimate  216.0         217              217               217       3.847           NaN      23.081
+       12     EEGNet82_Calibrated     Model_Only       Measured_FlopCounterMode   64.0        1426             1361              1491      16.563         8.281      99.377
+       12     EEGNet82_Calibrated Total_EndToEnd Measured_NN_plus_Analytical_FE   64.0        1426             1361              1491      19.472         8.281     116.830
+       12 EEGConformer_Calibrated     Model_Only       Measured_FlopCounterMode   40.0      140402           140361            140443     102.821        51.410     616.926
+       12 EEGConformer_Calibrated Total_EndToEnd Measured_NN_plus_Analytical_FE   40.0      140402           140361            140443     105.730        51.410     634.379
+       12 CBraMod_FT_MeanPool_Cal     Model_Only       Measured_FlopCounterMode  200.0     4924402          4924201           4924603    1185.999       592.768    7115.993
+       12 CBraMod_FT_MeanPool_Cal Total_EndToEnd Measured_NN_plus_Analytical_FE  200.0     4924402          4924201           4924603    1189.706       592.768    7138.238
+       12    CBraMod_AllPatch_Cal     Model_Only       Measured_FlopCounterMode  200.0    53286402         53286201          53286603    1282.719       641.128    7696.313
+       12    CBraMod_AllPatch_Cal Total_EndToEnd Measured_NN_plus_Analytical_FE  200.0    53286402         53286201          53286603    1286.426       641.128    7718.558
